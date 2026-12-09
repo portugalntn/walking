@@ -23,7 +23,7 @@ import type { Trail } from "@/lib/trails";
 import type { L } from "@/lib/destinations";
 import {
   Check, X, ChevronLeft, ChevronRight, Images, Mail, Clock, MapPin, CalendarDays,
-  ShieldCheck, Wallet, RotateCcw, ArrowRight, Camera, HelpCircle, BedDouble,
+  ShieldCheck, Wallet, RotateCcw, ArrowRight, Camera, HelpCircle, BedDouble, UtensilsCrossed, Bus,
 } from "lucide-react";
 import { PEDIDO_EVENT, ProposalForm } from "@/components/sections/proposal-form";
 import { DifficultyGauge } from "@/components/sections/difficulty-gauge";
@@ -357,12 +357,22 @@ export function ProductPageContent({ program, trail, previa = false }: { program
                                   {d.walkTime && <Chip>{d.walkTime}</Chip>}
                                   {d.meals.map((mk) => <Chip key={mk} accent>{mealLabel(mk)}</Chip>)}
                                 </div>
-                                {d.accommodation && (
-                                  <p className="text-body-md" style={{ color: "var(--color-ntn-black-800)", marginTop: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
-                                    <BedDouble size={16} style={{ color: "var(--color-ntn-forest-400)", flexShrink: 0 }} />
-                                    {d.accommodation}
-                                  </p>
-                                )}
+                                {/* Alojamento, refeição e transporte do dia (FLOW, 04/12/2026): só os ligados e com texto. */}
+                                {[
+                                  { k: "acc", icon: BedDouble, label: t("dayAccommodation"), text: d.accommodation },
+                                  { k: "meal", icon: UtensilsCrossed, label: t("dayMeal"), text: d.meal?.[locale] },
+                                  { k: "transport", icon: Bus, label: t("dayTransport"), text: d.transport?.[locale] },
+                                ]
+                                  .filter((x) => x.text)
+                                  .map((x, xi) => (
+                                    <p key={x.k} className="text-body-md" title={x.label} style={{ color: "var(--color-ntn-black-800)", marginTop: xi === 0 ? "12px" : "6px", display: "flex", alignItems: "flex-start", gap: "8px" }}>
+                                      <x.icon size={16} aria-hidden style={{ color: "var(--color-ntn-forest-400)", flexShrink: 0, marginTop: "3px" }} />
+                                      <span>
+                                        <span className="sr-only">{x.label}: </span>
+                                        {x.text}
+                                      </span>
+                                    </p>
+                                  ))}
                                 {d.note && <p className="text-body-md" style={{ color: "var(--color-ntn-forest-600)", marginTop: "8px" }}>{d.note[locale]}</p>}
                               </div>
                               {photo && (

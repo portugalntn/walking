@@ -58,6 +58,10 @@ export type ProductEntry = {
     elevationProfile?: Opt<PerfilEntry>;
     meals?: ("breakfast" | "packedLunch" | "dinner")[];
     accommodation?: Opt<string>;
+    /** FLOW (04/12/2026): a refeição e o transporte do dia, e o "Mostrar" de cada linha (false = não aparece). */
+    mealNote?: LEntry;
+    transport?: LEntry;
+    show?: Opt<{ accommodation?: Opt<boolean>; meal?: Opt<boolean>; transport?: Opt<boolean> }>;
     gallery?: Opt<string>[];
     note?: LEntry;
   }[];

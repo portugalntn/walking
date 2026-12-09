@@ -34,6 +34,9 @@ export type Day = {
   profile?: Trail;
   meals: ("breakfast" | "packedLunch" | "dinner")[];
   accommodation?: string;
+  /** The meal and transport lines of the day, from FLOW (04/12/2026); only when switched on there. */
+  meal?: L;
+  transport?: L;
   gallery?: string[];
   note?: L;
 };
@@ -147,7 +150,10 @@ export function toProgram(p: ProductEntry): Program {
             : undefined,
         profile: perfil(d.elevationProfile),
         meals: d.meals ?? [],
-        accommodation: d.accommodation || undefined,
+        // Each line shows only with "Mostrar" on in FLOW (show.x !== false) and with text.
+        accommodation: d.show?.accommodation === false ? undefined : d.accommodation || undefined,
+        meal: d.show?.meal === false ? undefined : optL(d.mealNote),
+        transport: d.show?.transport === false ? undefined : optL(d.transport),
         gallery: images(d.gallery).length ? images(d.gallery) : undefined,
         note: optL(d.note),
       };
