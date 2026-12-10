@@ -15,6 +15,12 @@ import type { Trail } from "./trails";
 function perfil(p: PerfilEntry | null | undefined): Trail | undefined {
   const pts = (p?.profile ?? []).filter((x) => Array.isArray(x) && Number.isFinite(x[0]) && Number.isFinite(x[1]));
   if (pts.length < 2) return undefined;
+  // Um gráfico com falhas (pontos a 0 m colados a altitudes reais, de KMZ antigos) não se mostra: cairia a pique.
+  // O FLOW avisa no dia e refaz-se pelo percurso do Inventário ou voltando a pôr o ficheiro (10/12/2026).
+  const alts = pts.map((x) => x[1]);
+  const falhas = alts.filter((a, i) => a <= 0 && Math.max(alts[i - 1] ?? 0, alts[i + 1] ?? 0) >= 100).length;
+  const emRun = alts.some((a) => a >= 100) ? alts.filter((a, i) => a <= 0 && (alts[i - 1] ?? 0) <= 0 && (alts[i + 1] ?? 0) <= 0 && i > 0 && i < alts.length - 1).length : 0;
+  if (falhas + emRun >= 2) return undefined;
   return { length: Number(p?.length) || pts[pts.length - 1][0], source: p?.source || "FLOW", profile: pts };
 }
 
