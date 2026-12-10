@@ -316,7 +316,14 @@
     "elevGain": "Ganho de elevação",
     "elevLoss": "Perda de elevação",
     "priceOnRequestTitle": "Preço sob consulta",
-    "priceOnRequestBody": "Os preços deste programa estão a ser finalizados. Diga-nos as datas e o número de pessoas e enviamos uma proposta à medida."
+    "priceOnRequestBody": "Os preços deste programa estão a ser finalizados. Diga-nos as datas e o número de pessoas e enviamos uma proposta à medida.",
+    "sustainability": "Sustentabilidade",
+    "sustIndex": "Índice de sustentabilidade NTN",
+    "sustEnvironmental": "Ambiental",
+    "sustSocial": "Social",
+    "sustEconomic": "Económico",
+    "sustMethod": "Índice interno de 0 a 5, inspirado na metodologia aberta Touristic Footprint Index (TFI), da Portugal Outdoor Alliance.",
+    "sustMore": "A nossa sustentabilidade"
   },
   "aboutPage": {
     "heroLabel": "Sobre nós",

@@ -316,7 +316,14 @@
     "elevGain": "Desnivel positivo",
     "elevLoss": "Desnivel negativo",
     "priceOnRequestTitle": "Precio bajo consulta",
-    "priceOnRequestBody": "Los precios de este programa se están cerrando. Indíquenos las fechas y el número de personas y le enviaremos una propuesta a medida."
+    "priceOnRequestBody": "Los precios de este programa se están cerrando. Indíquenos las fechas y el número de personas y le enviaremos una propuesta a medida.",
+    "sustainability": "Sostenibilidad",
+    "sustIndex": "Índice de sostenibilidad NTN",
+    "sustEnvironmental": "Ambiental",
+    "sustSocial": "Social",
+    "sustEconomic": "Económico",
+    "sustMethod": "Índice interno de 0 a 5, inspirado en la metodología abierta Touristic Footprint Index (TFI), de la Portugal Outdoor Alliance.",
+    "sustMore": "Nuestra sostenibilidad"
   },
   "aboutPage": {
     "heroLabel": "Sobre nosotros",

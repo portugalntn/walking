@@ -105,6 +105,12 @@ export type Program = {
   priceCondition?: L;
   payment: L[];
   cancellation: L[];
+  /** FLOW › Sustentabilidade (10/12/2026): o que apoiamos e evidenciamos; o índice (0 a 5) só de uma avaliação revista. */
+  sustainability?: {
+    text?: L;
+    points: L[];
+    index?: { score: number; environmental?: number; social?: number; economic?: number };
+  };
 };
 
 
@@ -184,6 +190,7 @@ export function toProgram(p: ProductEntry): Program {
     priceCondition: optL(p.priceCondition),
     payment: tlList(p.payment),
     cancellation: tlList(p.cancellation),
+    sustainability: sustentabilidade(p.sustainability),
   };
 }
 
@@ -194,4 +201,19 @@ export const programs: Record<string, Program> = Object.fromEntries(
 
 export function getProgram(id: string): Program | undefined {
   return programs[id];
+}
+
+/** A secção Sustentabilidade só com «Mostrar» ligado no FLOW e com texto ou pontos. */
+function sustentabilidade(s: ProductEntry["sustainability"]): Program["sustainability"] {
+  if (!s || s.show !== true) return undefined;
+  const text = optL(s.text);
+  const points = tlList(s.points);
+  if (!text && !points.length) return undefined;
+  const i = s.index;
+  const n = (v: number | null | undefined) => (typeof v === "number" ? v : undefined);
+  return {
+    text,
+    points,
+    index: i && typeof i.nota === "number" ? { score: i.nota, environmental: n(i.ambiental), social: n(i.social), economic: n(i.economico) } : undefined,
+  };
 }

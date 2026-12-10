@@ -78,6 +78,13 @@ export type ProductEntry = {
   precoFormato?: Opt<string>;
   payment?: LEntry[];
   cancellation?: LEntry[];
+  /** FLOW › Sustentabilidade (10/12/2026): só aparece com show; o índice só vem de uma avaliação revista. */
+  sustainability?: Opt<{
+    show?: Opt<boolean>;
+    text?: LEntry;
+    points?: LEntry[];
+    index?: Opt<{ nota?: Opt<number>; ambiental?: Opt<number>; social?: Opt<number>; economico?: Opt<number> }>;
+  }>;
 };
 
 export type RegionEntry = {

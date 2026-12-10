@@ -23,7 +23,7 @@ import type { Trail } from "@/lib/trails";
 import type { L } from "@/lib/destinations";
 import {
   Check, X, ChevronLeft, ChevronRight, Images, Mail, Clock, MapPin, CalendarDays,
-  ShieldCheck, Wallet, RotateCcw, ArrowRight, Camera, HelpCircle, BedDouble, UtensilsCrossed, Bus,
+  ShieldCheck, Wallet, RotateCcw, ArrowRight, Camera, HelpCircle, BedDouble, UtensilsCrossed, Bus, Leaf,
 } from "lucide-react";
 import { PEDIDO_EVENT, ProposalForm } from "@/components/sections/proposal-form";
 import { DifficultyGauge } from "@/components/sections/difficulty-gauge";
@@ -494,6 +494,9 @@ export function ProductPageContent({ program, trail, previa = false }: { program
                   </div>
                 </div>
               </FadeUp>
+
+              {/* Sustainability (FLOW, 10/12/2026): what we support and show in this destination; the index only from a reviewed assessment. */}
+              {program.sustainability && <SustainabilityBlock s={program.sustainability} locale={locale} />}
 
               {/* Prices and conditions */}
               <FadeUp>
@@ -1331,5 +1334,65 @@ function Chip({ children, accent }: { children: React.ReactNode; accent?: boolea
     >
       {children}
     </span>
+  );
+}
+
+/** Sustentabilidade do produto (FLOW, 10/12/2026): o texto, os pontos com folha e o índice NTN inspirado no TFI. */
+function SustainabilityBlock({ s, locale }: { s: NonNullable<Program["sustainability"]>; locale: "en" | "pt" | "es" }) {
+  const t = useTranslations("productPage");
+  const n = (v?: number) => (v == null ? "–" : v.toLocaleString(locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : "pt-PT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  const pilares = s.index
+    ? ([
+        [t("sustEnvironmental"), s.index.environmental],
+        [t("sustSocial"), s.index.social],
+        [t("sustEconomic"), s.index.economic],
+      ] as const)
+    : [];
+  return (
+    <FadeUp>
+      <div id="sustainability" style={{ marginTop: "72px", paddingTop: "40px", borderTop: "1px solid rgba(89,105,77,0.18)", scrollMarginTop: "96px" }}>
+        <Overline color="var(--color-ntn-forest-400)">{t("sustainability")}</Overline>
+        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr]" style={{ gap: "40px", marginTop: "20px" }}>
+          <div>
+            {s.text?.[locale]
+              .split(/\n\s*\n/)
+              .filter(Boolean)
+              .map((p, i) => (
+                <p key={i} className="text-body-md" style={{ color: "var(--color-ntn-black-800)", marginBottom: "14px", lineHeight: 1.7 }}>
+                  {p}
+                </p>
+              ))}
+            <Link href={`/${locale}/sustainable`} className="text-body-sm" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--color-ntn-forest-400)", fontWeight: 600, marginTop: "4px" }}>
+              {t("sustMore")} <ArrowRight size={15} />
+            </Link>
+          </div>
+          {s.points.length > 0 && (
+            <ul style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {s.points.map((it, i) => (
+                <li key={i} className="text-body-md" style={{ display: "flex", gap: "10px", color: "var(--color-ntn-black-800)" }}>
+                  <Leaf size={18} style={{ color: "var(--color-ntn-forest-400)", flexShrink: 0, marginTop: "3px" }} />
+                  {it[locale]}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {s.index && (
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "18px 28px", marginTop: "28px", padding: "18px 22px", borderRadius: "12px", backgroundColor: "rgba(89,105,77,0.07)" }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
+              <span style={{ fontSize: "40px", fontWeight: 700, lineHeight: 1, color: "var(--color-ntn-forest-400)" }}>{n(s.index.score)}</span>
+              <span className="text-body-sm" style={{ color: "var(--color-ntn-forest-400)", fontWeight: 600 }}>/5</span>
+            </div>
+            <div style={{ flex: "1 1 260px" }}>
+              <p className="text-body-md" style={{ fontWeight: 600, color: "var(--color-ntn-black-800)" }}>{t("sustIndex")}</p>
+              <p className="text-body-sm" style={{ color: "var(--color-ntn-black-800)", marginTop: "2px" }}>
+                {pilares.map(([nome, v]) => `${nome} ${n(v)}`).join(" · ")}
+              </p>
+              <p className="text-body-sm" style={{ color: "var(--color-ntn-black-500, #6b6b66)", marginTop: "6px", fontSize: "13px" }}>{t("sustMethod")}</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </FadeUp>
   );
 }
