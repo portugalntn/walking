@@ -33,11 +33,15 @@ export default async function PreviaProduto({ params }: Props) {
   if (!marca || (await cookies()).get(COOKIE_PREVIA)?.value !== marca) notFound();
   const lido = await produtoDoFlow(id);
   if (!lido) notFound();
-  const program = toProgram(lido.entrada);
+  // A Sustentabilidade em rascunho («Mostrar» desligado no FLOW) também se vê aqui, para a equipa a rever.
+  const sust = lido.entrada.sustainability;
+  const rascunhoSust = !!sust && sust.show !== true;
+  const program = toProgram(rascunhoSust ? { ...lido.entrada, sustainability: { ...sust, show: true } } : lido.entrada);
   const notas = [
     lido.gravadoEm && `gravado no FLOW a ${quando(lido.gravadoEm)}`,
     lido.entrada.hidden && "oculto: não aparece no site",
     lido.entrada.hasPage === false && "sem página no site",
+    rascunhoSust && program.sustainability && "Sustentabilidade em rascunho (Mostrar desligado)",
   ].filter(Boolean);
 
   return (

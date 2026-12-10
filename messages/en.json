@@ -323,7 +323,10 @@
     "sustSocial": "Social",
     "sustEconomic": "Economic",
     "sustMethod": "Internal index from 0 to 5, inspired by the open Touristic Footprint Index (TFI) methodology of the Portugal Outdoor Alliance.",
-    "sustMore": "Our sustainability"
+    "sustMore": "Our sustainability",
+    "sealRing": "Walking with purpose",
+    "sealLabel": "NTN index",
+    "sealFact": "NTN seal"
   },
   "aboutPage": {
     "heroLabel": "About us",

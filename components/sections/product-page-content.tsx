@@ -28,6 +28,7 @@ import {
 import { PEDIDO_EVENT, ProposalForm } from "@/components/sections/proposal-form";
 import { DifficultyGauge } from "@/components/sections/difficulty-gauge";
 import { UI } from "@/lib/ui-texts";
+import { SeloNtn, notaSelo } from "@/components/sections/selo-ntn";
 
 const EASE = [0.19, 1, 0.22, 1] as const;
 type Loc = "en" | "pt" | "es";
@@ -97,6 +98,9 @@ export function ProductPageContent({ program, trail, previa = false }: { program
     ? Math.min(...program.priceTiers.map((p) => p.price))
     : program.prices?.low.from;
 
+  // O selo NTN só existe com o índice (avaliação «Revista» e completa no FLOW).
+  const selo = program.sustainability?.index?.score ?? null;
+
   const heroFacts = (
     isDay
       ? [
@@ -150,6 +154,8 @@ export function ProductPageContent({ program, trail, previa = false }: { program
         </div>
 
         <div className="container-ntn relative z-10" style={{ paddingTop: "150px", paddingBottom: "40px", width: "100%" }}>
+          {/* O selo NTN fica à direita, à altura dos botões (só no computador; no telemóvel vai para os factos). */}
+          <div className="lg:flex lg:items-end lg:justify-between" style={{ gap: "40px" }}>
           <FadeUp>
             <Link
               href={`/${locale}/programas`}
@@ -184,6 +190,14 @@ export function ProductPageContent({ program, trail, previa = false }: { program
               </button>
             </div>
           </FadeUp>
+          {selo != null && (
+            <FadeUp delay={0.1}>
+              <div className="hidden lg:block" style={{ marginRight: "4px" }}>
+                <SeloNtn score={selo} locale={locale} ring={t("sealRing")} label={t("sealLabel")} />
+              </div>
+            </FadeUp>
+          )}
+          </div>
 
           {/* Facts rail */}
           <FadeUp delay={0.15}>
@@ -199,6 +213,18 @@ export function ProductPageContent({ program, trail, previa = false }: { program
                   </dd>
                 </div>
               ))}
+              {selo != null && (
+                <div className="lg:hidden" style={{ padding: "20px 20px 4px 0" }}>
+                  <dt className="text-label" style={{ color: "rgba(255,255,255,0.6)", marginBottom: "6px" }}>{t("sealFact")}</dt>
+                  <dd className="font-title" style={{ fontSize: "clamp(1.25rem, 2vw, 1.7rem)", lineHeight: 1.1, textTransform: "none" }}>
+                    <a href="#sustainability" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#fff" }}>
+                      <Leaf size={18} style={{ color: "var(--color-ntn-lime)" }} />
+                      {notaSelo(selo, locale)}
+                      <small style={{ fontSize: "0.6em", opacity: 0.7 }}>/5</small>
+                    </a>
+                  </dd>
+                </div>
+              )}
             </dl>
           </FadeUp>
         </div>
