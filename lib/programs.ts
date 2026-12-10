@@ -107,8 +107,11 @@ export type Program = {
   cancellation: L[];
   /** FLOW › Sustentabilidade (10/12/2026): o que apoiamos e evidenciamos; o índice (0 a 5) só de uma avaliação revista. */
   sustainability?: {
+    title?: L;
     text?: L;
     points: L[];
+    /** Até 3 fotos (a mini galeria do FLOW). */
+    gallery: string[];
     index?: { score: number; environmental?: number; social?: number; economic?: number };
   };
 };
@@ -212,8 +215,10 @@ function sustentabilidade(s: ProductEntry["sustainability"]): Program["sustainab
   const i = s.index;
   const n = (v: number | null | undefined) => (typeof v === "number" ? v : undefined);
   return {
+    title: optL(s.title),
     text,
     points,
+    gallery: images(s.gallery).slice(0, 3),
     index: i && typeof i.nota === "number" ? { score: i.nota, environmental: n(i.ambiental), social: n(i.social), economic: n(i.economico) } : undefined,
   };
 }

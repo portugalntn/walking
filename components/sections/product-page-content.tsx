@@ -1352,6 +1352,11 @@ function SustainabilityBlock({ s, locale }: { s: NonNullable<Program["sustainabi
     <FadeUp>
       <div id="sustainability" style={{ marginTop: "72px", paddingTop: "40px", borderTop: "1px solid rgba(89,105,77,0.18)", scrollMarginTop: "96px" }}>
         <Overline color="var(--color-ntn-forest-400)">{t("sustainability")}</Overline>
+        {s.title?.[locale] && (
+          <h3 className="font-title" style={{ color: "var(--color-ntn-black-900)", fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)", textTransform: "none", lineHeight: 1.12, margin: "14px 0 0", maxWidth: "680px" }}>
+            {s.title[locale]}
+          </h3>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr]" style={{ gap: "40px", marginTop: "20px" }}>
           <div>
             {s.text?.[locale]
@@ -1362,19 +1367,26 @@ function SustainabilityBlock({ s, locale }: { s: NonNullable<Program["sustainabi
                   {p}
                 </p>
               ))}
-            <Link href={`/${locale}/sustainable`} className="text-body-sm" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--color-ntn-forest-400)", fontWeight: 600, marginTop: "4px" }}>
+            {s.gallery.length > 0 && s.points.length > 0 && <SustPoints points={s.points} locale={locale} />}
+            <Link href={`/${locale}/sustainable`} className="text-body-sm" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--color-ntn-forest-400)", fontWeight: 600, marginTop: "16px" }}>
               {t("sustMore")} <ArrowRight size={15} />
             </Link>
           </div>
-          {s.points.length > 0 && (
-            <ul style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-              {s.points.map((it, i) => (
-                <li key={i} className="text-body-md" style={{ display: "flex", gap: "10px", color: "var(--color-ntn-black-800)" }}>
-                  <Leaf size={18} style={{ color: "var(--color-ntn-forest-400)", flexShrink: 0, marginTop: "3px" }} />
-                  {it[locale]}
-                </li>
+          {s.gallery.length > 0 ? (
+            // A mini galeria: 1 grande, ou 1 grande e 2 pequenas por baixo.
+            <div style={{ display: "grid", gridTemplateColumns: s.gallery.length === 3 ? "1fr 1fr" : "1fr", gap: "10px", alignContent: "start" }}>
+              {s.gallery.map((src, i) => (
+                <div
+                  key={src}
+                  className="relative overflow-hidden"
+                  style={{ borderRadius: "10px", aspectRatio: i === 0 ? "4 / 3" : "1 / 1", gridColumn: s.gallery.length === 3 && i === 0 ? "span 2" : undefined }}
+                >
+                  <Image src={src} alt="" fill className="object-cover" sizes="(min-width: 768px) 360px, 100vw" />
+                </div>
               ))}
-            </ul>
+            </div>
+          ) : (
+            s.points.length > 0 && <SustPoints points={s.points} locale={locale} />
           )}
         </div>
         {s.index && (
@@ -1394,5 +1406,18 @@ function SustainabilityBlock({ s, locale }: { s: NonNullable<Program["sustainabi
         )}
       </div>
     </FadeUp>
+  );
+}
+
+function SustPoints({ points, locale }: { points: L[]; locale: "en" | "pt" | "es" }) {
+  return (
+    <ul style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "6px" }}>
+      {points.map((it, i) => (
+        <li key={i} className="text-body-md" style={{ display: "flex", gap: "10px", color: "var(--color-ntn-black-800)" }}>
+          <Leaf size={18} style={{ color: "var(--color-ntn-forest-400)", flexShrink: 0, marginTop: "3px" }} />
+          {it[locale]}
+        </li>
+      ))}
+    </ul>
   );
 }
